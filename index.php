@@ -110,4 +110,6 @@ require_once __DIR__ . '/includes/header.php';
 
 <?php require __DIR__ . '/includes/devotional-signup.php'; ?>
 
+<?php $giveContext = 'ministry'; require __DIR__ . '/includes/give-block.php'; ?>
+
 <?php require_once __DIR__ . '/includes/footer.php'; ?>

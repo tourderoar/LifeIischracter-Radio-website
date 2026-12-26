@@ -73,6 +73,15 @@ $userName = $_SESSION['user_name'] ?? '';
         // User authentication status
         const USER_LOGGED_IN = <?= $isLoggedIn ? 'true' : 'false' ?>;
     </script>
+    <!-- MailerLite Universal (newsletter signup form) -->
+    <script>
+        (function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[])
+        .push(arguments);},l=d.createElement(e),l.async=1,l.src=u,
+        n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})
+        (window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');
+        ml('account', '2725060');
+    </script>
+    <!-- End MailerLite Universal -->
 </head>
 <body class="bg-gray-900 text-white font-modern">
     <!-- Navigation -->
@@ -92,7 +101,7 @@ $userName = $_SESSION['user_name'] ?? '';
                     <a href="<?= BASE_URL ?>blog" class="nav-link text-gray-300 hover:text-brand-cyan transition-colors <?= $isActive('blog') ?>">Blog</a>
                     <a href="<?= BASE_URL ?>events" class="nav-link text-gray-300 hover:text-brand-cyan transition-colors <?= $isActive('events') ?>">Events</a>
                     <a href="<?= BASE_URL ?>contact" class="nav-link text-gray-300 hover:text-brand-cyan transition-colors <?= $isActive('contact') ?>">Contact</a>
-                    <a href="<?= BASE_URL ?>donate" class="bg-brand-cyan text-gray-900 px-4 py-2 rounded-lg font-semibold hover:bg-brand-blue transition-colors">Donate</a>
+                    <a href="https://lifeischaracterradio.com/give" class="px-4 py-2 rounded-lg font-semibold transition-opacity hover:opacity-90" style="background-color:#D4A72C;color:#0B1F3A;">Give</a>
                     
                     <?php if ($isLoggedIn): ?>
                         <div class="relative group">
@@ -139,7 +148,7 @@ $userName = $_SESSION['user_name'] ?? '';
             <a href="<?= BASE_URL ?>blog" class="block px-3 py-2 text-gray-300 hover:text-brand-cyan <?= $isActive('blog') ?>">Blog</a>
             <a href="<?= BASE_URL ?>events" class="block px-3 py-2 text-gray-300 hover:text-brand-cyan <?= $isActive('events') ?>">Events</a>
             <a href="<?= BASE_URL ?>contact" class="block px-3 py-2 text-gray-300 hover:text-brand-cyan <?= $isActive('contact') ?>">Contact</a>
-            <a href="<?= BASE_URL ?>donate" class="block px-3 py-2 bg-brand-cyan text-gray-900 rounded-lg font-semibold">Donate</a>
+            <a href="https://lifeischaracterradio.com/give" class="block px-3 py-2 rounded-lg font-semibold" style="background-color:#D4A72C;color:#0B1F3A;">Give</a>
             
             <?php if ($isLoggedIn): ?>
                 <a href="<?= BASE_URL ?>account/dashboard" class="block px-3 py-2 text-gray-300 hover:text-brand-cyan">

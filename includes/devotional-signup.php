@@ -5,9 +5,10 @@
  * Location: /includes/devotional-signup.php
  *
  * Shared funnel block used on the homepage, episodes page and about page.
- * Posts to /api/newsletter/subscribe with source "devotional"; the submit
- * handler lives in js/main.js and binds to the .devotional-form class, so the
- * section id stays unique for the #free-devotional anchor on the about page.
+ * Uses the MailerLite embedded form (LICR Newsletter Signup, double opt-in).
+ * The devotional link is delivered by the MailerLite welcome email. The old
+ * /api/newsletter/subscribe endpoint is retired. The section id stays unique
+ * for the #free-devotional anchor on the about page.
  *
  * Layout: copy and form sit side by side from lg up, stacking on smaller
  * screens so the long button label never squeezes the inputs.
@@ -43,22 +44,10 @@
 
                 <!-- Signup panel -->
                 <div class="bg-gray-800/60 border border-gray-700 rounded-lg p-6 md:p-8">
-                    <form class="devotional-form space-y-4">
-                        <div>
-                            <label class="block text-sm font-medium text-gray-300 mb-2" for="devotional-first-name">First name</label>
-                            <input type="text" name="firstName" id="devotional-first-name" placeholder="Your first name"
-                                   class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-brand-cyan">
-                        </div>
-                        <div>
-                            <label class="block text-sm font-medium text-gray-300 mb-2" for="devotional-email">Email</label>
-                            <input type="email" name="email" id="devotional-email" placeholder="you@example.com" required
-                                   class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-brand-cyan">
-                        </div>
-                        <button type="submit"
-                                class="w-full bg-brand-cyan text-gray-900 px-6 py-3 rounded-lg font-semibold hover:bg-brand-blue transition-colors">
-                            Send Me the Free Devotional
-                        </button>
-                    </form>
+                    <!-- MailerLite newsletter form (double opt-in). The devotional link
+                         arrives in the welcome email once the subscriber confirms. -->
+                    <p class="text-gray-300 text-sm mb-4">Sign up below, confirm your email, and your welcome email will bring you the free devotional.</p>
+                    <div class="ml-embedded" data-form="T5v7fv"></div>
                     <p class="text-gray-400 text-sm mt-4 text-center">We respect your inbox. Unsubscribe anytime.</p>
                 </div>
 

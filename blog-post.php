@@ -196,4 +196,6 @@ include __DIR__ . '/includes/header.php';
     </div>
 </article>
 
+<?php $giveContext = 'post'; require __DIR__ . '/includes/give-block.php'; ?>
+
 <?php include __DIR__ . '/includes/footer.php'; ?>

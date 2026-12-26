@@ -65,6 +65,8 @@ include __DIR__ . '/includes/header.php';
 
 <?php require __DIR__ . '/includes/devotional-signup.php'; ?>
 
+<?php $giveContext = 'episode'; require __DIR__ . '/includes/give-block.php'; ?>
+
 <!-- Audio Player (Hidden by default) -->
 <div id="audio-player" class="hidden fixed bottom-0 left-0 right-0 bg-gray-800 border-t border-gray-700 z-40 shadow-2xl">
     <div class="max-w-7xl mx-auto px-4 py-4">
