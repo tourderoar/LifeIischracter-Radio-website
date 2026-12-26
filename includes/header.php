@@ -131,7 +131,7 @@ $userName = $_SESSION['user_name'] ?? '';
                     <?php endif; ?>
                 </div>
                 <div class="md:hidden flex items-center">
-                    <button id="mobile-menu-button" class="text-gray-300 hover:text-brand-cyan">
+                    <button id="mobile-menu-button" type="button" class="text-gray-300 hover:text-brand-cyan p-2" aria-controls="mobile-menu" aria-expanded="false" aria-label="Open menu">
                         <i class="fas fa-bars text-xl"></i>
                     </button>
                 </div>
@@ -167,5 +167,33 @@ $userName = $_SESSION['user_name'] ?? '';
             <?php endif; ?>
         </div>
     </div>
+
+    <script>
+        // Mobile menu: open/close with the hamburger button. Nothing on the
+        // site was wired to this button, so the menu never opened on phones.
+        (function () {
+            var btn = document.getElementById('mobile-menu-button');
+            var menu = document.getElementById('mobile-menu');
+            if (!btn || !menu) return;
+            var icon = btn.querySelector('i');
+            function setOpen(open) {
+                menu.classList.toggle('hidden', !open);
+                btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+                btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+                if (icon) { icon.classList.toggle('fa-bars', !open); icon.classList.toggle('fa-times', open); }
+            }
+            btn.addEventListener('click', function (e) {
+                e.stopPropagation();
+                setOpen(menu.classList.contains('hidden'));
+            });
+            menu.querySelectorAll('a').forEach(function (a) {
+                a.addEventListener('click', function () { setOpen(false); });
+            });
+            document.addEventListener('click', function (e) {
+                if (!menu.classList.contains('hidden') && !menu.contains(e.target)) setOpen(false);
+            });
+            document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+        })();
+    </script>
 
     <!-- Page Content -->
