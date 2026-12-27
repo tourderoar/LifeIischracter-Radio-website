@@ -24,6 +24,12 @@ header('Content-Type: application/json');
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') jsonError('Method not allowed', 405);
 
+// Retired (Dec 2026): newsletter signups now go through the MailerLite form
+// (double opt-in, reCAPTCHA) because this endpoint was filling the
+// newsletter_subscribers table with bot signups. Existing records are kept and
+// remain visible in Admin > Newsletter. Nothing below this line runs.
+jsonError('Newsletter signup has moved. Please use the signup form on our website.', 410);
+
 $input = json_decode(file_get_contents('php://input'), true) ?? $_POST;
 
 // The devotional form sends firstName; the contact page sends name.

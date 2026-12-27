@@ -24,6 +24,7 @@ if (!defined('BASE_URL')) require_once __DIR__ . '/config.php';
                         <p><i class="fas fa-map-marker-alt mr-3 text-brand-cyan"></i>2860 South State Hwy 161<br>STE160-211, Grand Prairie, TX 75052</p>
                         <p><i class="fas fa-phone mr-3 text-brand-cyan"></i>(682) 701-3557</p>
                         <p><i class="fas fa-envelope mr-3 text-brand-cyan"></i><a href="mailto:contact@lifeischaracterradio.com" class="hover:text-brand-cyan">contact@lifeischaracterradio.com</a></p>
+                        <p><i class="fas fa-hand-holding-heart mr-3 text-brand-cyan"></i>Support the ministry: <a href="https://lifeischaracterradio.com/give" class="font-semibold hover:underline" style="color:#D4A72C;">Give</a></p>
                     </div>
                 </div>
 
@@ -36,7 +37,7 @@ if (!defined('BASE_URL')) require_once __DIR__ . '/config.php';
                         <li><a href="<?= BASE_URL ?>episodes" class="hover:text-brand-cyan transition-colors">Episodes</a></li>
                         <li><a href="<?= BASE_URL ?>blog" class="hover:text-brand-cyan transition-colors">Blog</a></li>
                         <li><a href="<?= BASE_URL ?>events" class="hover:text-brand-cyan transition-colors">Events</a></li>
-                        <li><a href="<?= BASE_URL ?>donate" class="hover:text-brand-cyan transition-colors">Donate</a></li>
+                        <li><a href="https://lifeischaracterradio.com/give" class="hover:text-brand-cyan transition-colors">Give</a></li>
                         <li><a href="<?= BASE_URL ?>contact" class="hover:text-brand-cyan transition-colors">Contact Us</a></li>
                     </ul>
                 </div>
@@ -82,6 +83,7 @@ if (!defined('BASE_URL')) require_once __DIR__ . '/config.php';
             <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
                 <p>&copy; <?= date('Y') ?> <?= SITE_NAME ?>. All rights reserved.</p>
                 <p class="mt-2 text-brand-cyan font-semibold"><?= SITE_TAGLINE ?></p>
+                <p class="mt-2 text-xs text-gray-500">Life is Character is a 501(c)(3) nonprofit. Gifts are tax-deductible to the extent allowed by law.</p>
             </div>
         </div>
     </footer>

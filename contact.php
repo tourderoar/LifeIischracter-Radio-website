@@ -116,22 +116,8 @@ include __DIR__ . '/includes/header.php';
                 <div class="bg-gradient-to-br from-brand-cyan/10 to-brand-blue/10 p-8 rounded-lg border border-brand-cyan/30">
                     <h2 class="text-2xl font-bold text-brand-cyan mb-4">Stay Connected</h2>
                     <p class="text-gray-300 mb-6">Subscribe to receive episode updates, devotionals, and character-building resources</p>
-                    <form id="newsletter-signup-form" class="space-y-4">
-                        <div class="grid md:grid-cols-2 gap-4">
-                            <input type="text" name="name" 
-                                   class="px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white focus:outline-none focus:border-brand-cyan transition-colors"
-                                   placeholder="Your name (optional)">
-                            <input type="email" name="email" required
-                                   class="px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white focus:outline-none focus:border-brand-cyan transition-colors"
-                                   placeholder="Your email *">
-                        </div>
-                        
-                        <div id="newsletter-message" class="hidden p-4 rounded-lg"></div>
-                        
-                        <button type="submit" class="w-full bg-brand-cyan text-gray-900 py-3 rounded-lg font-semibold hover:bg-brand-blue transition-colors">
-                            <i class="fas fa-envelope mr-2"></i>Subscribe Now
-                        </button>
-                    </form>
+                    <!-- MailerLite newsletter form (double opt-in) -->
+                    <div class="ml-embedded" data-form="T5v7fv"></div>
                 </div>
             </div>
 
@@ -317,38 +303,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // Newsletter signup form submission
-    document.getElementById('newsletter-signup-form').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const form = e.target;
-        const submitBtn = form.querySelector('button[type="submit"]');
-        const messageDiv = document.getElementById('newsletter-message');
-        
-        submitBtn.disabled = true;
-        submitBtn.innerHTML = '<i class="fas fa-spinner animate-spin mr-2"></i>Subscribing...';
-        
-        try {
-            const formData = new FormData(form);
-            const response = await fetch('<?php echo BASE_URL; ?>api/newsletter/subscribe', {
-                method: 'POST',
-                body: formData
-            });
-            
-            const data = await response.json();
-            messageDiv.className = `p-4 rounded-lg ${data.success ? 'bg-green-500/20 text-green-400' : 'bg-red-500/20 text-red-400'}`;
-            messageDiv.textContent = data.message;
-            messageDiv.classList.remove('hidden');
-            
-            if (data.success) form.reset();
-        } catch (error) {
-            messageDiv.className = 'p-4 rounded-lg bg-red-500/20 text-red-400';
-            messageDiv.textContent = 'An error occurred. Please try again.';
-            messageDiv.classList.remove('hidden');
-        } finally {
-            submitBtn.disabled = false;
-            submitBtn.innerHTML = '<i class="fas fa-envelope mr-2"></i>Subscribe Now';
-        }
-    });
 });
 </script>
 
